@@ -5,6 +5,8 @@ const navLinks = document.querySelectorAll('.nav-link');
 
 // Toggle mobile menu
 hamburger.addEventListener('click', () => {
+    const isExpanded = hamburger.getAttribute('aria-expanded') === 'true';
+    hamburger.setAttribute('aria-expanded', !isExpanded);
     hamburger.classList.toggle('active');
     navMenu.classList.toggle('active');
 });
@@ -12,6 +14,7 @@ hamburger.addEventListener('click', () => {
 // Close mobile menu when clicking on a nav link
 navLinks.forEach(link => {
     link.addEventListener('click', () => {
+        hamburger.setAttribute('aria-expanded', 'false');
         hamburger.classList.remove('active');
         navMenu.classList.remove('active');
     });
@@ -94,8 +97,10 @@ document.addEventListener('DOMContentLoaded', () => {
 // Add year to footer
 const updateFooterYear = () => {
     const footer = document.querySelector('.footer p');
-    const currentYear = new Date().getFullYear();
-    footer.textContent = `© ${currentYear} Aaron Varughese. All rights reserved.`;
+    if (footer) {
+        const currentYear = new Date().getFullYear();
+        footer.textContent = `© ${currentYear} Aaron Varughese. All rights reserved.`;
+    }
 };
 
 updateFooterYear();
